@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex" />
+    <title>Humidoria</title>
+    <link rel="icon" href="/logo.png" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <!--
+      Target of the links in Humidoria emails (sign-up confirmation, password reset).
+      Supabase has already confirmed the email before sending the user here, with the result in the URL.
+      On a phone the page hands that result to the app (custom scheme), elsewhere it explains what happened.
+      The tokens never leave the browser except to the app, and are removed from the address bar.
+    -->
+    <main>
+      <img class="logo" src="/logo.png" alt="" width="96" height="96" />
+      <p class="brand">Humidoria</p>
+
+      <div class="card" data-state="signup" hidden>
+        <h1 data-cs="Děkujeme, váš účet je aktivován" data-en="Thank you, your account is active"></h1>
+        <p
+          data-cs="Vítejte v Humidorii. Vraťte se do aplikace a přihlaste se svým e-mailem a heslem."
+          data-en="Welcome to Humidoria. Go back to the app and sign in with your email and password."
+        ></p>
+      </div>
+
+      <div class="card" data-state="recovery" hidden>
+        <h1 data-cs="Nové heslo nastavíte v aplikaci" data-en="Set your new password in the app"></h1>
+        <p
+          data-cs="Odkaz je potřeba otevřít v telefonu, ve kterém máte aplikaci Humidoria. Pokud se aplikace neotevřela, nechte si v ní poslat nový odkaz a otevřete ho v telefonu."
+          data-en="Open the link on the phone that has the Humidoria app. If the app did not open, ask the app for a new link and open it on your phone."
+        ></p>
+      </div>
+
+      <div class="card" data-state="done" hidden>
+        <h1 data-cs="Hotovo, e-mail je potvrzený" data-en="Done, your email is confirmed"></h1>
+        <p data-cs="Můžete se vrátit do aplikace Humidoria." data-en="You can go back to the Humidoria app."></p>
+      </div>
+
+      <div class="card" data-state="error" hidden>
+        <h1 data-cs="Odkaz už neplatí" data-en="This link no longer works"></h1>
+        <p
+          data-cs="Odkaz vypršel nebo už byl použitý. V aplikaci si můžete nechat poslat nový. Pokud jste účet už potvrdili, stačí se přihlásit."
+          data-en="The link has expired or has already been used. You can ask the app for a new one. If you have already confirmed your account, just sign in."
+        ></p>
+      </div>
+
+      <div class="card" data-state="empty" hidden>
+        <h1 data-cs="Odkazy z e-mailů Humidorie" data-en="Links from Humidoria emails"></h1>
+        <p
+          data-cs="Tato stránka zpracovává odkazy z e-mailů aplikace Humidoria. Sama o sobě nic nedělá."
+          data-en="This page handles the links in emails from the Humidoria app. On its own it does nothing."
+        ></p>
+      </div>
+
+      <a class="button" id="open-app" href="#" hidden data-cs="Otevřít aplikaci" data-en="Open the app"></a>
+      <footer><a href="mailto:support@humidoria.com">support@humidoria.com</a></footer>
+    </main>
+    <script src="/i18n.js"></script>
+    <script src="callback.js"></script>
+  </body>
+</html>
