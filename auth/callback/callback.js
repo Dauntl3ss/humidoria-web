@@ -14,7 +14,7 @@
   var DEFAULT_APP = 'humidoria://auth/callback';
   var LOCAL_EXPO = /^exp:\/\/(localhost|127\.0\.0\.1|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+)(:\d+)?\/--\/auth\/callback$/;
   var requested = query.get('app') || '';
-  var app = requested === DEFAULT_APP || LOCAL_EXPO.test(requested) ? requested : DEFAULT_APP;
+  var app = /^humidoria:\/\/\/?auth\/callback$/.test(requested) || LOCAL_EXPO.test(requested) ? requested : DEFAULT_APP;
 
   var error = params.get('error_code') || params.get('error');
   var type = params.get('type');
