@@ -146,6 +146,49 @@ footer a {
   color: var(--accent-text);
 }
 
+/* Long pages: privacy policy, terms, account deletion. */
+body.long {
+  align-items: flex-start;
+}
+
+main.wide {
+  max-width: 680px;
+}
+
+.switch {
+  margin: 12px 0 0;
+  font-size: 14px;
+}
+
+.switch a,
+.document a {
+  color: var(--accent-text);
+}
+
+.document {
+  text-align: left;
+}
+
+.document h2 {
+  margin: 28px 0 8px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 600;
+  font-size: 23px;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.document ul,
+.document ol {
+  margin: 0 0 12px;
+  padding-left: 22px;
+  color: var(--text-secondary);
+}
+
+.document li {
+  margin-bottom: 6px;
+}
+
 [hidden] {
   display: none !important;
 }
